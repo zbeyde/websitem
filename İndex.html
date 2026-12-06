@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zübeyde Ulusal | Kişisel Tanıtım Sayfası</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f3e7e9 50%, #e3eeff 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --pastel-pink: #ffdde1;
+            --pastel-purple: #e0c3fc;
+            --pastel-blue: #c2e9fb;
+            --pastel-mint: #d4fc79;
+            --text-main: #4a4a68;
+            --text-muted: #7a7a9a;
+            --accent: #9b7ede;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Arka plan dekoratif pastel baloncuklar */
+        .bg-bubble {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .b1 { width: 300px; height: 300px; background: #ffdde1; top: -50px; left: -50px; }
+        .b2 { width: 350px; height: 350px; background: #c2e9fb; bottom: -80px; right: -50px; }
+        .b3 { width: 250px; height: 250px; background: #e0c3fc; top: 40%; left: 60%; }
+
+        /* Dil Değiştirme Butonu */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            background: var(--card-bg);
+            border: 2px solid var(--pastel-purple);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(155, 126, 222, 0.15);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .lang-switch:hover {
+            transform: translateY(-2px);
+            background: var(--pastel-purple);
+            color: #fff;
+        }
+
+        /* Ana Profil Kartı */
+        .profile-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            max-width: 720px;
+            width: 100%;
+            border-radius: 32px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(130, 120, 160, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            margin-bottom: 35px;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffdde1, #e0c3fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(224, 195, 252, 0.4);
+            border: 4px solid #fff;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #3b3b58;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .bio {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 25px;
+        }
+
+        /* İletişim E-posta Hapı */
+        .email-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #f6d5f7 0%, #fbe9d7 100%);
+            color: #4a4a68;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 5px 15px rgba(246, 213, 247, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .email-pill:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 20px rgba(246, 213, 247, 0.6);
+        }
+
+        /* Tıklanabilir Baloncuk Kutular Alanı */
+        .section-hint {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .bubbles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 720px;
+            width: 100%;
+        }
+
+        .bubble-box {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 22px 25px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Her baloncuk için farklı yumuşak pastel vurgu */
+        .bubble-box:nth-child(1) { border-bottom: 5px solid #ffb7b2; }
+        .bubble-box:nth-child(2) { border-bottom: 5px solid #b5ead7; }
+        .bubble-box:nth-child(3) { border-bottom: 5px solid #c7ceea; }
+        .bubble-box:nth-child(4) { border-bottom: 5px solid #ffdac1; }
+
+        .bubble-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(155, 126, 222, 0.15);
+        }
+
+        .bubble-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #3b3b58;
+        }
+
+        .bubble-icon {
+            font-size: 1.4rem;
+            margin-right: 10px;
+        }
+
+        .arrow {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            color: var(--accent);
+        }
+
+        .bubble-box.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Açılan İçerik Kısmı */
+        .bubble-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .bubble-box.active .bubble-content {
+            max-height: 200px;
+            margin-top: 15px;
+            opacity: 1;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(155, 126, 222, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.6rem; }
+            .profile-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Plan Pastel Daireleri -->
+    <div class="bg-bubble b1"></div>
+    <div class="bg-bubble b2"></div>
+    <div class="bg-bubble b3"></div>
+
+    <!-- Dil Değiştirme Butonu -->
+    <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">🇬🇧 English</button>
+
+    <!-- Ana Profil Kartı -->
+    <div class="profile-card">
+        <div class="avatar">🌸</div>
+        <h1>Zübeyde Ulusal</h1>
+        <div class="subtitle" data-tr="Sosyal Hizmet Öğrencisi & İçerik Tasarımcısı" data-en="Social Work Student & Content Designer">
+            Sosyal Hizmet Öğrencisi & İçerik Tasarımcısı
+        </div>
+        <p class="bio" 
+           data-tr="Merhaba! İnsanlara dokunan sosyal projeler üretmeyi, dijital tasarımlar hazırlamayı ve yeni şeyler öğrenmeyi seven bir üniversite öğrencisiyim. Beni daha yakından tanımak için aşağıdaki baloncuklara tıklayabilirsin!" 
+           data-en="Hello! I am a university student who loves creating social projects that touch people's lives, crafting digital designs, and learning new things. Click on the bubbles below to get to know me better!">
+            Merhaba! İnsanlara dokunan sosyal projeler üretmeyi, dijital tasarımlar hazırlamayı ve yeni şeyler öğrenmeyi seven bir üniversite öğrencisiyim. Beni daha yakından tanımak için aşağıdaki baloncuklara tıklayabilirsin!
+        </p>
+
+        <!-- E-posta İletişim Butonu (Buraya kendi mail adresini yazabilirsin) -->
+        <a href="mailto:ornek.eposta@gmail.com" class="email-pill">
+            <span>✉️</span>
+            <span data-tr="Bana Ulaşın: ornek.eposta@gmail.com" data-en="Contact Me: ornek.eposta@gmail.com">Bana Ulaşın: ornek.eposta@gmail.com</span>
+        </a>
+    </div>
+
+    <!-- İpucu Yazısı -->
+    <div class="section-hint" data-tr="✨ Detayları görmek için kutucuklara tıkla" data-en="✨ Click on the bubbles to reveal details">
+        ✨ Detayları görmek için kutucuklara tıkla
+    </div>
+
+    <!-- Tıklanabilir Baloncuk Kutular -->
+    <div class="bubbles-container">
+        
+        <!-- Baloncuk 1 -->
+        <div class="bubble-box" onclick="toggleBubble(this)">
+            <div class="bubble-header">
+                <div><span class="bubble-icon">🎓</span><span data-tr="Eğitim & Hedefler" data-en="Education & Goals">Eğitim & Hedefler</span></div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="bubble-content" 
+                 data-tr="İstanbul Sabahattin Zaim Üniversitesi'nde Sosyal Hizmet 2. sınıf öğrencisiyim. Gelecekte adli sosyal hizmet alanında uzmanlaşmayı hedefliyorum." 
+                 data-en="I am a sophomore Social Work student at Istanbul Sabahattin Zaim University. In the future, I aim to specialize in forensic social work.">
+                İstanbul Sabahattin Zaim Üniversitesi'nde Sosyal Hizmet 2. sınıf öğrencisiyim. Gelecekte adli sosyal hizmet alanında uzmanlaşmayı hedefliyorum.
+            </div>
+        </div>
+
+        <!-- Baloncuk 2 -->
+        <div class="bubble-box" onclick="toggleBubble(this)">
+            <div class="bubble-header">
+                <div><span class="bubble-icon">🤝</span><span data-tr="Topluluk & Projeler" data-en="Community & Projects">Topluluk & Projeler</span></div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="bubble-content" 
+                 data-tr="Sosyal Hizmet Kulübü Başkan Yardımcısı olarak seminerler, farkındalık etkinlikleri ve sosyal sorumluluk projeleri organize ediyorum." 
+                 data-en="As the Vice President of the Social Work Club, I organize seminars, awareness events, and social responsibility projects.">
+                Sosyal Hizmet Kulübü Başkan Yardımcısı olarak seminerler, farkındalık etkinlikleri ve sosyal sorumluluk projeleri organize ediyorum.
+            </div>
+        </div>
+
+        <!-- Baloncuk 3 -->
+        <div class="bubble-box" onclick="toggleBubble(this)">
+            <div class="bubble-header">
+                <div><span class="bubble-icon">🎨</span><span data-tr="Tasarım & Yaratıcılık" data-en="Design & Creativity">Tasarım & Yaratıcılık</span></div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="bubble-content" 
+                 data-tr="Etkinlik afişleri, sosyal medya içerikleri ve görsel sunumlar tasarlamayı; estetik ve renk uyumunu dijital dünyaya taşımayı çok seviyorum." 
+                 data-en="I love designing event posters, social media content, and visual presentations, bringing aesthetics and color harmony into the digital world.">
+                Etkinlik afişleri, sosyal medya içerikleri ve görsel sunumlar tasarlamayı; estetik ve renk uyumunu dijital dünyaya taşımayı çok seviyorum.
+            </div>
+        </div>
+
+        <!-- Baloncuk 4 -->
+        <div class="bubble-box" onclick="toggleBubble(this)">
+            <div class="bubble-header">
+                <div><span class="bubble-icon">🌿</span><span data-tr="İlgi Alanlarım" data-en="My Interests">İlgi Alanlarım</span></div>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="bubble-content" 
+                 data-tr="Dünya klasikleri okumak, mutfakta yeni tatlı tarifleri denemek, kedimle vakit geçirmek ve Karadeniz ezgileri dinlemek en büyük keyiflerim." 
+                 data-en="Reading world classics, trying new dessert recipes in the kitchen, spending time with my cat, and listening to Black Sea melodies are my greatest joys.">
+                Dünya klasikleri okumak, mutfakta yeni tatlı tarifleri denemek, kedimle vakit geçirmek ve Karadeniz ezgileri dinlemek en büyük keyiflerim.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentLang = 'tr';
+
+        // Baloncuk açma/kapama fonksiyonu
+        function toggleBubble(element) {
+            element.classList.toggle('active');
+        }
+
+        // Tüm sayfayı Türkçe / İngilizce çevirme fonksiyonu
+        function toggleLanguage() {
+            currentLang = currentLang === 'tr' ? 'en' : 'tr';
+            
+            // Buton yazısını güncelle
+            const langBtn = document.getElementById('langBtn');
+            langBtn.textContent = currentLang === 'tr' ? '🇬🇧 English' : '🇹🇷 Türkçe';
+
+            // Sayfadaki tüm çevrilebilir metinleri güncelle
+            const translatableElements = document.querySelectorAll('[data-tr]');
+            translatableElements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+
+            // HTML dil etiketini güncelle
+            document.documentElement.lang = currentLang;
+        }
+    </script>
+</body>
+</html>
